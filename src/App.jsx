@@ -1,25 +1,26 @@
-import { Routes, Route } from 'react-router-dom'  // ← Plus de BrowserRouter ici !
-import { Header, Footer } from './layout'
-import Home from './pages/Home/Home'
-import Dashboard from './pages/Dashboard/Dashboard'
-import About from './pages/About/About'
-import Contact from './pages/Contact/Contact'
+import { Routes, Route } from 'react-router-dom';
+import Header from './layout/Header';
+import Footer from './layout/Footer';
+import Sidebar from './layout/Sidebar';
+import Accueil from './pages/Accueil';
+import Dashboard from './pages/Dashboard';
 
 function App() {
   return (
-    <>
+    <div className="flex flex-col h-screen">
       <Header />
-      <main style={{ flex: 1, padding: '20px' }}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-        </Routes>
-      </main>
+      <div className="flex flex-1 overflow-hidden">
+        <Sidebar />
+        <main className="flex-1 p-8 overflow-auto bg-gray-50">
+          <Routes>
+            <Route path="/" element={<Accueil />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+          </Routes>
+        </main>
+      </div>
       <Footer />
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
