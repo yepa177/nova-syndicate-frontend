@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 function Dashboard() {
   const { keycloak, initialized } = useKeycloak();
+  const API_URL = import.meta.env.VITE_API_URL;
   const [data, setData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -18,30 +19,32 @@ function Dashboard() {
       return;
     }
 
-    const fetchData = async () => {
-      setLoading(true);
-      setError(null);
-      setPage(1);
-      try {
-        let endpoint = '';
-        if (view === 'collaborateurs') endpoint = 'http://localhost:8080/collaborateurs';
-        else if (view === 'clients') endpoint = 'http://localhost:8080/clients';
-        else if (view === 'commandes') endpoint = 'http://localhost:8080/commandes';
+    const API_URL = import.meta.env.VITE_API_URL;
 
-        const response = await fetch(endpoint, {
-          headers: { Authorization: `Bearer ${keycloak.token}` },
-        });
+const fetchData = async () => {
+  setLoading(true);
+  setError(null);
+  setPage(1);
+  try {
+    let endpoint = '';
+    if (view === 'collaborateurs') endpoint = `${API_URL}/collaborateurs`;
+    else if (view === 'clients') endpoint = `${API_URL}/clients`;
+    else if (view === 'commandes') endpoint = `${API_URL}/commandes`;
 
-        if (!response.ok) throw new Error(`Erreur ${response.status}`);
-        const result = await response.json();
-        setData(result);
-        setFilteredData(result);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
+    const response = await fetch(endpoint, {
+      headers: { Authorization: `Bearer ${keycloak.token}` },
+    });
+
+    if (!response.ok) throw new Error(`Erreur ${response.status}`);
+    const result = await response.json();
+    setData(result);
+    setFilteredData(result);
+  } catch (err) {
+    setError(err.message);
+  } finally {
+    setLoading(false);
+  }
+};
 
     fetchData();
   }, [initialized, keycloak, view]);

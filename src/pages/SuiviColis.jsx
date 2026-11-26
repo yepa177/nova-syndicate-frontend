@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 function SuiviColis() {
   const { keycloak, initialized } = useKeycloak();
+  const API_URL = import.meta.env.VITE_API_URL;
   const [numero, setNumero] = useState('');
   const [resultats, setResultats] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -19,7 +20,7 @@ function SuiviColis() {
 
     try {
       // On récupère toutes les commandes et on filtre (on pourra améliorer plus tard avec un endpoint dédié)
-      const response = await fetch('http://localhost:8080/commandes', {
+      const response = await fetch(`${API_URL}/commandes`, {
         headers: {
           Authorization: `Bearer ${keycloak.token}`,
         },
