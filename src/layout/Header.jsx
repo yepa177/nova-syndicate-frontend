@@ -7,8 +7,8 @@ const Header = () => {
       <nav style={{ display: 'flex', gap: '2rem', justifyContent: 'center', marginTop: '1rem' }}>
         <Link to="/" style={{ color: 'var(--text-h)', textDecoration: 'none' }}>Accueil</Link>
         <Link to="/dashboard" style={{ color: 'var(--text-h)', textDecoration: 'none' }}>Dashboard</Link>
-        <Link to="/suivi" style={{ color: 'var(--text-h)', textDecoration: 'none' }}>Suivi Colis</Link>
-        <Link to="/admin" style={{ color: 'var(--text-h)', textDecoration: 'none' }}>Admin Lyon</Link>
+        <Link to="/tracking" style={{ color: 'var(--text-h)', textDecoration: 'none' }}>Suivi Colis</Link>
+        <Link to="/admin-lyon" style={{ color: 'var(--text-h)', textDecoration: 'none' }}>Admin Lyon</Link>
         <Link to="/as" style={{ color: 'var(--text-h)', textDecoration: 'none' }}>AS</Link>
       </nav>
     </header>
