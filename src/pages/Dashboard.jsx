@@ -1,5 +1,7 @@
 import { useKeycloak } from '@react-keycloak/web';
 import { useEffect, useState } from 'react';
+import { apiFetch } from '../api/client';
+
 
 function Dashboard() {
   const { keycloak, initialized } = useKeycloak();
@@ -31,9 +33,10 @@ const fetchData = async () => {
     else if (view === 'clients') endpoint = `${API_URL}/clients`;
     else if (view === 'commandes') endpoint = `${API_URL}/commandes`;
 
-    const response = await fetch(endpoint, {
-      headers: { Authorization: `Bearer ${keycloak.token}` },
-    });
+    const response = await apiFetch(
+      view === 'collaborateurs' ? '/collaborateurs' :
+      view === 'clients' ? '/clients' : '/commandes'
+    );
 
     if (!response.ok) throw new Error(`Erreur ${response.status}`);
     const result = await response.json();

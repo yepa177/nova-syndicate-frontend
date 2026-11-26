@@ -1,9 +1,13 @@
 import Keycloak from 'keycloak-js';
 
-const keycloak = new Keycloak({
-  url: import.meta.env.VITE_KEYCLOAK_URL,
-  realm: import.meta.env.VITE_KEYCLOAK_REALM,
-  clientId: import.meta.env.VITE_KEYCLOAK_CLIENT_ID,
-});
+const url = import.meta.env.VITE_KEYCLOAK_URL;
+const realm = import.meta.env.VITE_KEYCLOAK_REALM;
+const clientId = import.meta.env.VITE_KEYCLOAK_CLIENT_ID;
+
+if (!url || !realm || !clientId) {
+  throw new Error('Variables Keycloak manquantes dans .env');
+}
+
+const keycloak = new Keycloak({ url, realm, clientId });
 
 export default keycloak;
