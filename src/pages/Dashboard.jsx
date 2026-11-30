@@ -28,15 +28,14 @@ const fetchData = async () => {
   setError(null);
   setPage(1);
   try {
-    let endpoint = '';
-    if (view === 'collaborateurs') endpoint = `${API_URL}/collaborateurs`;
-    else if (view === 'clients') endpoint = `${API_URL}/clients`;
-    else if (view === 'commandes') endpoint = `${API_URL}/commandes`;
+    let path = '';
+if (view === 'collaborateurs') path = '/collaborateurs';
+else if (view === 'clients') path = '/clients';
+else if (view === 'commandes') path = '/commandes';
+else if (view === 'produits_medicaux') path = '/produits_medicaux';
+else if (view === 'produits_aerospatiaux') path = '/produits_aerospatiaux';
 
-    const response = await apiFetch(
-      view === 'collaborateurs' ? '/collaborateurs' :
-      view === 'clients' ? '/clients' : '/commandes'
-    );
+const response = await apiFetch(path);
 
     if (!response.ok) throw new Error(`Erreur ${response.status}`);
     const result = await response.json();
@@ -107,6 +106,19 @@ const fetchData = async () => {
         </>
       );
     }
+    if (view === 'produits_medicaux' || view === 'produits_aerospatiaux') {
+      return (
+        <>
+          <th className="py-2 px-4 border">ID</th>
+          <th className="py-2 px-4 border">Nom</th>
+          <th className="py-2 px-4 border">Description</th>
+          <th className="py-2 px-4 border">Prix unitaire</th>
+          <th className="py-2 px-4 border">Stock</th>
+        </>
+      );
+
+   }
+   
     return (
       <>
         <th className="py-2 px-4 border">ID</th>
@@ -119,40 +131,53 @@ const fetchData = async () => {
   };
 
   const renderRow = (item) => {
-    if (view === 'collaborateurs') {
-      return (
-        <>
-          <td className="py-2 px-4 border">{item.id_collaborateur}</td>
-          <td className="py-2 px-4 border">{item.nom}</td>
-          <td className="py-2 px-4 border">{item.prenom}</td>
-          <td className="py-2 px-4 border">{item.email}</td>
-          <td className="py-2 px-4 border">{item.poste}</td>
-          <td className="py-2 px-4 border">{item.site}</td>
-        </>
-      );
-    }
-    if (view === 'clients') {
-      return (
-        <>
-          <td className="py-2 px-4 border">{item.id_client}</td>
-          <td className="py-2 px-4 border">{item.nom_entreprise}</td>
-          <td className="py-2 px-4 border">{item.secteur}</td>
-          <td className="py-2 px-4 border">{item.contact_prenom} {item.contact_nom}</td>
-          <td className="py-2 px-4 border">{item.email_contact}</td>
-          <td className="py-2 px-4 border">{item.telephone}</td>
-        </>
-      );
-    }
+  if (view === 'collaborateurs') {
     return (
       <>
-        <td className="py-2 px-4 border">{item.id_commande}</td>
-        <td className="py-2 px-4 border">{item.id_client}</td>
-        <td className="py-2 px-4 border">{item.date_commande}</td>
-        <td className="py-2 px-4 border">{item.montant_total}</td>
-        <td className="py-2 px-4 border">{item.statut}</td>
+        <td className="py-2 px-4 border">{item.id_collaborateur}</td>
+        <td className="py-2 px-4 border">{item.nom}</td>
+        <td className="py-2 px-4 border">{item.prenom}</td>
+        <td className="py-2 px-4 border">{item.email}</td>
+        <td className="py-2 px-4 border">{item.poste}</td>
+        <td className="py-2 px-4 border">{item.site}</td>
       </>
     );
-  };
+  }
+  if (view === 'clients') {
+    return (
+      <>
+        <td className="py-2 px-4 border">{item.id_client}</td>
+        <td className="py-2 px-4 border">{item.nom_entreprise}</td>
+        <td className="py-2 px-4 border">{item.secteur}</td>
+        <td className="py-2 px-4 border">{item.contact_prenom} {item.contact_nom}</td>
+        <td className="py-2 px-4 border">{item.email_contact}</td>
+        <td className="py-2 px-4 border">{item.telephone}</td>
+      </>
+    );
+  }
+  if (view === 'produits_medicaux' || view === 'produits_aerospatiaux') {
+    return (
+      <>
+        <td className="py-2 px-4 border">{item.id_produit}</td>
+        <td className="py-2 px-4 border">{item.nom_produit}</td>
+        <td className="py-2 px-4 border">{item.description}</td>
+        <td className="py-2 px-4 border">{item.prix_unitaire}</td>
+        <td className="py-2 px-4 border">{item.stock}</td>
+      </>
+    );
+  }
+  
+  // Par défaut : commandes
+  return (
+    <>
+      <td className="py-2 px-4 border">{item.id_commande}</td>
+      <td className="py-2 px-4 border">{item.id_client}</td>
+      <td className="py-2 px-4 border">{item.date_commande}</td>
+      <td className="py-2 px-4 border">{item.montant_total}</td>
+      <td className="py-2 px-4 border">{item.statut}</td>
+    </>
+  );
+};
 
   return (
     <div className="p-6">
@@ -171,19 +196,25 @@ const fetchData = async () => {
       </p>
 
       {/* Sélecteur */}
-      <div className="mb-4 space-x-2">
-        {['collaborateurs', 'clients', 'commandes'].map((v) => (
-          <button
-            key={v}
-            onClick={() => setView(v)}
-            className={`px-4 py-2 rounded capitalize ${
-              view === v ? 'bg-blue-600 text-white' : 'bg-gray-200'
-            }`}
-          >
-            {v}
-          </button>
-        ))}
-      </div>
+      <div className="mb-4 space-x-2 flex flex-wrap gap-2">
+  {[
+    'collaborateurs',
+    'clients',
+    'commandes',
+    'produits_medicaux',
+    'produits_aerospatiaux'
+  ].map((v) => (
+    <button
+      key={v}
+      onClick={() => setView(v)}
+      className={`px-4 py-2 rounded capitalize ${
+        view === v ? 'bg-blue-600 text-white' : 'bg-gray-200'
+      }`}
+    >
+      {v.replace(/_/g, ' ')}
+    </button>
+  ))}
+</div>
 
       {/* Recherche */}
       <input
