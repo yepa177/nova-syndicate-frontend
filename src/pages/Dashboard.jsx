@@ -34,6 +34,7 @@ else if (view === 'clients') path = '/clients';
 else if (view === 'commandes') path = '/commandes';
 else if (view === 'produits_medicaux') path = '/produits_medicaux';
 else if (view === 'produits_aerospatiaux') path = '/produits_aerospatiaux';
+else if (view === 'factures') path = '/factures';
 
 const response = await apiFetch(path);
 
@@ -118,7 +119,18 @@ const response = await apiFetch(path);
       );
 
    }
-   
+   if (view === 'factures') {
+  return (
+    <>
+      <th className="py-2 px-4 border">ID</th>
+      <th className="py-2 px-4 border">Commande</th>
+      <th className="py-2 px-4 border">Montant</th>
+      <th className="py-2 px-4 border">Statut</th>
+      <th className="py-2 px-4 border">Date émission</th>
+      <th className="py-2 px-4 border">Date paiement</th>
+    </>
+  );
+}
     return (
       <>
         <th className="py-2 px-4 border">ID</th>
@@ -166,7 +178,18 @@ const response = await apiFetch(path);
       </>
     );
   }
-  
+  if (view === 'factures') {
+    return (
+      <>
+        <td className="py-2 px-4 border">{item.id_facture}</td>
+        <td className="py-2 px-4 border">{item.id_commande}</td>
+        <td className="py-2 px-4 border">{item.montant}</td>
+        <td className="py-2 px-4 border">{item.statut}</td>
+        <td className="py-2 px-4 border">{item.date_emission}</td>
+        <td className="py-2 px-4 border">{item.date_paiement}</td>
+      </>
+    );
+  }
   // Par défaut : commandes
   return (
     <>
@@ -202,7 +225,8 @@ const response = await apiFetch(path);
     'clients',
     'commandes',
     'produits_medicaux',
-    'produits_aerospatiaux'
+    'produits_aerospatiaux',
+    'factures'
   ].map((v) => (
     <button
       key={v}
