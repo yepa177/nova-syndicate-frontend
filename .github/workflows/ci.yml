@@ -2,9 +2,9 @@ name: Build and Deploy Frontend
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, develop ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, develop ]
 
 env:
   REGISTRY: ghcr.io
@@ -53,7 +53,7 @@ jobs:
             VITE_API_URL=${{ secrets.VITE_API_URL }}
 
       - name: Update image tag in manifests
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
         run: |
           # Récupère le SHA court du commit
           SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
@@ -69,5 +69,5 @@ jobs:
           # # 1. Commit d'abord (si changement)
           git diff --staged --quiet || git commit -m "chore: update frontend image to ${SHORT_SHA}"
           # 2. Pull APRÈS le commit (index propre), avec autostash par sécurité
-          git pull --rebase origin main
+          git pull --rebase origin ${{ github.ref_name }}
           git push
