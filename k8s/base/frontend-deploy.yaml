@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nova-frontend
-  namespace: nova-syndicate
 spec:
   replicas: 1
   selector:
@@ -13,11 +12,15 @@ spec:
       labels:
         app: nova-frontend
     spec:
-      imagePullSecrets: 
+      imagePullSecrets:
       - name: ghcr-secret
       containers:
       - name: frontend
+<<<<<<< HEAD:k8s/frontend-deploy.yaml
         image: ghcr.io/yepa177/nova-syndicate-frontend:5217652
+=======
+        image: ghcr.io/yepa177/nova-syndicate-frontend:latest
+>>>>>>> ebbd79f (create a new commit with the following changes: k8s/base/nginx.conf, k8s/frontend-deploy.yaml, src/pages/Dashboard.jsx, .github/workflows/ci.yml, Dockerfile):k8s/base/frontend-deploy.yaml
         imagePullPolicy: Always
         ports:
         - containerPort: 80
@@ -26,7 +29,6 @@ apiVersion: v1
 kind: Service
 metadata:
   name: nova-frontend
-  namespace: nova-syndicate
 spec:
   selector:
     app: nova-frontend
@@ -38,13 +40,12 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: nova-frontend
-  namespace: nova-syndicate
   annotations:
     nginx.ingress.kubernetes.io/ssl-redirect: "false"
 spec:
   ingressClassName: nginx
   rules:
-  - host: nova.local
+  - host: nova.local          # sera surchargé par les overlays si besoin
     http:
       paths:
       - path: /
