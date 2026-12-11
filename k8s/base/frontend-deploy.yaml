@@ -16,11 +16,7 @@ spec:
       - name: ghcr-secret
       containers:
       - name: frontend
-<<<<<<< HEAD:k8s/frontend-deploy.yaml
-        image: ghcr.io/yepa177/nova-syndicate-frontend:5217652
-=======
         image: ghcr.io/yepa177/nova-syndicate-frontend:latest
->>>>>>> ebbd79f (create a new commit with the following changes: k8s/base/nginx.conf, k8s/frontend-deploy.yaml, src/pages/Dashboard.jsx, .github/workflows/ci.yml, Dockerfile):k8s/base/frontend-deploy.yaml
         imagePullPolicy: Always
         ports:
         - containerPort: 80
@@ -45,7 +41,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-  - host: nova.local          # sera surchargé par les overlays si besoin
+  - host: nova.local
     http:
       paths:
       - path: /
