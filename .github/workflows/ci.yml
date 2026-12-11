@@ -53,7 +53,7 @@ jobs:
             VITE_API_URL=${{ secrets.VITE_API_URL }}
 
       - name: Update image tag in manifests
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
         run: |
           # Récupère le SHA court du commit
           SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
