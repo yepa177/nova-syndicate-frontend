@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../frontend-deploy.yaml
+
+namespace: nova-staging
+
+images:
+  - name: ghcr.io/yepa177/nova-syndicate-frontend
+    newTag: latest   # sera mis à jour par le pipeline
