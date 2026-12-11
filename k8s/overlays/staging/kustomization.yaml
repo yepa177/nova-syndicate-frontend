@@ -13,3 +13,6 @@ images:
 replicas:
   - name: nova-frontend
     count: 1
+
+patches:
+  - path: ingress-patch.yaml
