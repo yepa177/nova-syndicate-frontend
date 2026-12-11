@@ -69,5 +69,5 @@ jobs:
           # # 1. Commit d'abord (si changement)
           git diff --staged --quiet || git commit -m "chore: update frontend image to ${SHORT_SHA}"
           # 2. Pull APRÈS le commit (index propre), avec autostash par sécurité
-          git pull --rebase origin main
+          git pull --rebase origin ${{ github.ref_name }}
           git push
