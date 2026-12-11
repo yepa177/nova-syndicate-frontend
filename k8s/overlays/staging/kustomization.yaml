@@ -6,9 +6,9 @@ resources:
 
 namespace: nova-staging
 
-images:
-  - name: ghcr.io/yepa177/nova-syndicate-frontend
-    newTag: latest
+# images:
+#  - name: ghcr.io/yepa177/nova-syndicate-frontend
+#    newTag: latest
 
 replicas:
   - name: nova-frontend
