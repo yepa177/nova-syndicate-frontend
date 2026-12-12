@@ -16,7 +16,7 @@ spec:
       - name: ghcr-secret
       containers:
       - name: frontend
-        image: ghcr.io/yepa177/nova-syndicate-frontend:416c59e
+        image: ghcr.io/yepa177/nova-syndicate-frontend:74db43c
         imagePullPolicy: Always
         ports:
         - containerPort: 80
