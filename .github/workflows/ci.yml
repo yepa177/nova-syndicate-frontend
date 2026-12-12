@@ -21,6 +21,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Run tests
+        run: |
+          npm ci --legacy-peer-deps
+          npm run test:run
+
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
