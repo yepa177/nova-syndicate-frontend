@@ -31,6 +31,16 @@ jobs:
           npm ci --legacy-peer-deps
           npm run test:run
 
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=yepa177
+            -Dsonar.projectKey=yepa177_nova-syndicate-frontend
+                
+
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
