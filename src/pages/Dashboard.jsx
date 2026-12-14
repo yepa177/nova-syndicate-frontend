@@ -75,7 +75,7 @@ const response = await apiFetch(path);
   );
 
   const handleLogout = () => {
-    keycloak.logout({ redirectUri: window.location.origin });
+    void keycloak.logout({ redirectUri: window.location.origin });
   };
 
   if (!initialized || loading) return <div className="p-6">Chargement...</div>;
