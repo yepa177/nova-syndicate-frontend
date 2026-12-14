@@ -77,7 +77,7 @@ jobs:
         with:
           image-ref: ghcr.io/${{ github.repository }}:${{ steps.meta.outputs.version }}
           format: 'table'
-          exit-code: '0'          # mets '1' si tu veux que le pipeline échoue en cas de vulnérabilité critique
+          exit-code: '1'          # mets '1' si tu veux que le pipeline échoue en cas de vulnérabilité critique
           ignore-unfixed: true
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
