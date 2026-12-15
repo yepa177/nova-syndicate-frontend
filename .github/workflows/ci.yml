@@ -28,8 +28,9 @@ jobs:
           VITE_KEYCLOAK_CLIENT_ID: nova-frontend
           VITE_API_URL: /api
         run: |
-          npm ci --legacy-peer-deps --ignore-scripts
+          npm ci
           npm run test:run
+          npm run build
 
       - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@2f77a1ec69fb1d595b06f35ab27e97605bdef703
