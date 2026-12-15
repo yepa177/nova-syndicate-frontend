@@ -27,8 +27,9 @@ jobs:
           VITE_KEYCLOAK_REALM: assurance
           VITE_KEYCLOAK_CLIENT_ID: nova-frontend
           VITE_API_URL: /api
+          VITE_DEPRECATION_TRACE: 1
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run test:run
           npm run build
 
